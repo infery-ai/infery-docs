@@ -1,0 +1,100 @@
+---
+title: "Changelog"
+description: "What shipped, when, and what's next."
+---
+
+What we ship in production. Breaking changes are flagged **BREAKING**; everything else is additive.
+
+## 2026-12
+
+- **Stem separation returns every stem** — `demucs` and `seed-audio-1.5-stem-separation` on `POST /v1/audio/transformations` failed with an error. They now return one `data` entry per stem, named in the new `stem` field. See [Audio transformations](/api-reference/audio/transformations).
+
+## 2026-09
+
+- **Workflow agent: parallel lookups** — asking the agent to build a workflow that needed several tools at once could end in an empty answer. It now handles any number of lookups in a turn.
+- **Workflow agent: prompts reach the model** — a model step written by the agent could be saved with its prompt under a key the runner did not read. Both spellings now work, and the editor shows the text.
+- **Playground fixes** — very tall screenshots attach again, generated 3D meshes open in the viewer, and image models that take a list of pictures receive the one you attached.
+
+## 2026-08
+
+- **The agent builds workflows** — describe a job in a Studio chat and get a priced workflow back, then keep changing it from a chat panel beside the canvas. Edits go to your draft and nothing runs until you press Run. See [Build a workflow with the agent](/workflows/agent).
+- **Scheduled workflows** — run a stored workflow on a repeating schedule or once at a set time, with an optional limit on the number of runs. On paid plans. See [Scheduling a workflow](/workflows/schedules).
+- **Resume and partial re-runs** — continue a failed run from the step that broke, or re-run one step and everything that depends on it, without paying again for the rest. See [Running a workflow](/workflows/running).
+- **Loops and branches with more than one step** — a `foreach` or `parallel` body can now be a sequence, and is editable on the canvas. See [Containers](/workflows/containers).
+- **`/v1/workflows`** — the new name for `/v1/pipelines`. The old path keeps working.
+- **Official SDKs** — [`@infery/sdk`](/sdks/typescript) for TypeScript and [`infery`](/sdks/python) for Python, covering every endpoint.
+- **Memory, topics and the graph** — the assistant recalls facts and passages from your earlier chats and shows which ones it used; topics link related chats on a graph. See [Memory and context](/playground/memory-and-context) and [Topics and the graph](/playground/topics-and-graph).
+- **Project knowledge base** — add files to a project and its chats draw on them.
+- **Publishing formats** — name a platform and placement instead of typing an aspect ratio and duration. See [Publishing formats](/guides/publishing-formats).
+- **3D in chat and workflows** — turn a mesh around in the Studio, transform it, and use 3D models as workflow steps. See [3D models](/models/3d).
+- **New plans** — Free, Creator, Studio, Team and Enterprise replace the previous seven. Paid plans spend credits at 5–10% off in the Studio, and up to three months of unused monthly credits roll over. See [Subscription plans](/billing/subscription-plans).
+- **Trial credits need a card check** — new accounts verify a card, at no charge, to unlock trial credits.
+- **Cached-token rates** — cached input is billed at the model's own cached rate where the provider publishes one, and [`GET /v1/models`](/api-reference/models) lists those rates.
+- **Notification channels** — edit a channel after creating it, subscribe it to a single workflow, and put your webhook behind authentication. Webhook requests are now signed. See [Notifications](/workspaces/notifications).
+- **BREAKING: `gs://` inputs are scoped to your workspace** — a workflow step that names a `gs://` file outside your own workspace now fails with `404 file_not_found`. Use `${steps.<id>.outputRef}` for an earlier step's file, or upload it with [`POST /v1/files`](/api-reference/files/upload).
+- **BREAKING: `webhook_url` removed from workflow runs** — the field was accepted but never delivered anything. Subscribe a [notification channel](/workspaces/notifications) to run events instead.
+
+## 2026-07
+
+- **The workflow editor** — build workflows on a canvas instead of in JSON, with drafts that save as you work, named inputs, versions and a live cost estimate. See [The workflow editor](/workflows/editor).
+- **Shared workflows** — share a workflow with your workspace, as view-only or editable.
+- **3D generation** — `POST /v1/3d/generations`, plus 3D in the Studio. See [3D generations](/api-reference/3d/generations).
+- **Model comparison** — ask the agent to run one prompt through several models and compare the answers. See [Comparing models](/playground/comparing-models).
+- **The agent picks from the live catalogue** — it checks current models, their parameters and prices before choosing, and asks before an expensive generation.
+- **Audio transformations** — `POST /v1/audio/transformations`: change a voice, split a track into stems, or extract the audio from a video. See [Audio transformations](/api-reference/audio/transformations).
+- **Storage usage** — generated media and uploads count towards one storage figure per plan; what goes over is billed by the GB-month. See [Usage](/billing/usage).
+
+## 2026-05
+
+- **Workflow building blocks** — nested workflows, `foreach` loops, conditions, HTTP requests with workspace secrets, and automatic retries. See [Step types](/workflows/step-types).
+- **Cost estimates** — price a workflow without running it. See [Estimating a run](/workflows/running#estimating-a-run).
+- **Workflow templates** — a gallery of working examples to copy.
+- **Tools** — image, video, audio, document, archive, web search and code steps, listed by `GET /v1/tools`. See [Tools](/tools/catalog).
+- **Public chat links** — share a read-only copy of a chat with anyone, images and video included. See [Sharing](/playground/sharing).
+
+## 2026-04
+
+- **Files API** — OpenAI-compatible `POST /v1/files` plus `file_id` references in chat completions. Workspace-scoped, MIME-sniffed, idempotent. See [Files API](/api-reference/files).
+- **Studio file access scope** — Studio now shares the same workspace file pool as the API; uploads from either side are referenceable from both.
+- **Billing role** — new `Billing` workspace role: invoices, payment methods and Studio access, no API key management. See [Members and roles](/workspaces/members-and-roles).
+- **Promo site** — fresh marketing site at `infery.ai` with full legal suite (Privacy, Terms, AUP, Subprocessors).
+- **Video polling mirror enqueue fix** — generated videos no longer occasionally get stuck in `processing` state when the upstream provider returns asynchronously.
+
+## 2026-03
+
+- **Fallback chains** — configure per-source-model fallback ladders in Settings → Fallbacks. Headers `x-model-used` / `x-fallback-from` on every response. See [Fallback chains](/workspaces/fallback-chains).
+- **Music generation** — `POST /v1/music/generations` with Suno and Udio backends.
+- **Budget alerts** — set a credit threshold per period (daily, weekly or monthly); notifies via email, Slack, Telegram or webhook when spend crosses it. See [Budget alerts](/workspaces/budget-alerts).
+- **OpenAI SDK extras** — `credits_used` in the streaming usage chunk, ignored by upstream SDKs but readable by raw parsers.
+
+## 2026-02
+
+- **Streaming for all chat models** — including Anthropic and Google, normalised to OpenAI SSE format.
+- **Vision + PDF** — automatic PDF-to-image conversion on the gateway for models without native PDF support.
+- **Quotas and presets** — workspace-level monthly token caps, per-key rate-limit profiles. See [Quotas](/workspaces/quotas-and-presets).
+
+## 2026-01
+
+- **Public launch.**
+- OpenAI-compatible chat, embeddings, image, audio, video endpoints.
+- OpenAI, Anthropic, Google, xAI, DeepSeek, Qwen providers.
+- Studio with chat, image, video, audio modalities.
+- Subscription plans + topups via Stripe.
+
+---
+
+## What's next (tentative)
+
+These are not commitments — see [the roadmap](https://infery.ai) for the canonical list.
+
+- **Batch API** — `POST /v1/batches` for cheap async bulk inference (50% discount on most models).
+- **Workspace-level PRC opt-in** — replace the support-email gate for Qwen/DeepSeek with a self-serve toggle.
+- **Fine-tuning passthrough** — submit + monitor OpenAI / Google fine-tune jobs through the Infery key.
+- **Realtime API** — websocket bidirectional audio for voice agents.
+
+## Staying informed
+
+This page is the record — there is no release RSS feed, no product-update mailing list and
+no status page today. What you *can* subscribe to is operational: Settings →
+**Notifications** wires workflow, billing, storage and catalog events to email, Slack,
+Telegram or a webhook. See [Notifications](/workspaces/notifications).

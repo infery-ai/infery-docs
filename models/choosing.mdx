@@ -1,0 +1,73 @@
+---
+title: "Choosing a model"
+description: "A pragmatic guide to picking between the major chat models."
+---
+
+Some opinionated advice on which model to pick for common use cases.
+
+## Speed vs quality vs price
+
+```
+Fastest & cheapest:   gpt-6-luna, claude-haiku-5.5, gemini-3.5-flash-lite, qwen3.8-flash
+Best quality/price:   gemini-3.8-flash, claude-sonnet-5.6, gpt-6.2-sol, qwen3.5-plus
+Flagship (most $):    gpt-6.3-astra, claude-fable-5.2, claude-opus-5.6, gemini-4-carbon
+Reasoning:            claude-opus-5.6, gpt-6.3-astra, qwen4-max, deepseek-reasoner
+```
+
+## Long context
+
+Need >100k tokens? Sort by `maxContextTokens`:
+
+- **grok-4.3** and **grok-4.20** — 1M tokens
+- **qwen4-max** and **qwen3.8-flash** — 1M tokens
+- **gpt-6 (astra / sol / terra / luna)** — 1.05M tokens; past 272K input tokens the whole request costs more
+- **gemini-3.8-flash** and **gemini-4-carbon** — 1M tokens
+- **claude-opus-5.6 / sonnet-5.6 / haiku-5.5** — 1M tokens; haiku-5.5 costs more past 100K input tokens
+- **qwen3.5-plus / flash** — 1M tokens
+
+## Vision
+
+For images in prompts:
+- General-purpose: **gemini-3.8-flash** or **gpt-6.2-sol**
+- Huge context (many images): **gemini-4-carbon**
+- Document-heavy (PDF + text): **claude-opus-5.6** or **claude-sonnet-5.6**
+
+## Coding
+
+- **claude-opus-5.6** — long agentic work across a large codebase
+- **claude-sonnet-5.6** — everyday coding, review and refactoring
+- **gpt-6.2-sol** — general programming; **gpt-6.3-astra** for the hardest tasks
+- **deepseek-v3.1** / **qwen3-coder-flash** — budget options for mass code gen
+
+## Tool calling
+
+All major flagships (gpt-6.3-astra, gpt-6.2-sol, claude-opus-5.6, gemini-4-carbon, grok-4.7, qwen4-max, deepseek-v3.1) support `tools`. For best-reliability production agents, pick one and stick to it — don't round-robin.
+
+## JSON mode / Structured Outputs
+
+- **gpt-6.2-sol / gpt-6.3-astra** — strict JSON schema
+- **gemini-3.8-flash** and **gemini-4-carbon** — JSON schema
+- **claude-opus-5.6** — returns strict JSON when requested
+
+## Cost-sensitive
+
+The cheap tier moves too fast for a table here to stay true — a price list in
+static documentation is a promise about money that nobody is maintaining. Sort
+the [live catalogue](https://infery.ai/models) by price, or read `pricing` from
+`GET /v1/models` and pick in code.
+
+As a shape rather than a number: the budget tier sits roughly an order of
+magnitude below the flagships, and the small models from Alibaba, Google and
+DeepSeek are usually the floor.
+
+## Fallback pairs
+
+Safe production pairs (primary → fallback):
+- `gpt-6.3-astra` → `claude-opus-5.6` (cross-provider top-tier)
+- `gpt-6.3-astra` → `gpt-6.2-sol` (within OpenAI, cheaper)
+- `claude-opus-5.6` → `gpt-6.2-sol` (cross-provider)
+- `claude-opus-5.6` → `claude-sonnet-5.6`
+- `gemini-4-carbon` → `gemini-3.8-flash`
+- `gpt-6.2-sol` → `gemini-3.8-flash` (cross-provider safety)
+
+Configure in Settings → Fallbacks. See [Fallback chains](/workspaces/fallback-chains).

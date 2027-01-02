@@ -1,0 +1,153 @@
+---
+title: "Build a workflow with the agent"
+description: "Describe the job in a chat. The agent builds the workflow, prices it, and stays beside the canvas to change it."
+---
+
+You do not have to start from an empty canvas. Tell the Studio's agent what you
+want done, and it writes the workflow: the steps, the models, the wiring between
+them and the inputs each run asks for.
+
+It builds and edits. **It never starts a run** — that button stays yours.
+
+## Ask for one
+
+1. Open a chat in the [Studio](https://app.infery.ai) and check that the switch
+   by the message box is on **Agent picks**, not **I pick**.
+2. Describe the job, and say that you want to repeat it.
+
+```text
+Build me a workflow: take a product photo and a one-line brief,
+write a 15-second script, animate the photo, and record
+the script as a voiceover.
+I'll run it once per product.
+```
+
+The second half of that request matters. Without it, "write a script and animate
+this photo" reads as something to do once, now. Words like *workflow*, *every
+time*, *for each file* or *save this so I can run it again* tell the agent to
+build something you can keep.
+
+Three details make the first version closer to what you want:
+
+- **What changes between runs.** "A photo and a brief" become the workflow's
+  inputs. Everything else is fixed.
+- **What comes out.** "A vertical video with a voiceover" says where the last
+  step has to end up.
+- **Any model you care about.** Name it and the agent uses it. Otherwise it
+  picks from the [catalogue](/models/catalog).
+
+## What you get back
+
+<Frame caption="The agent's answer, with the finished workflow above the message box">
+  <img className="block dark:hidden" src="/samples/agent-workflow-ready-light.webp" alt="A chat in which someone asks for a workflow that turns a product photo and a one-line brief into a script, a clip and a voiceover. The agent answers that it built Product video with voiceover and lists three steps: script, clip and voice. Above the message box a bar reads Workflow ready, with the buttons Open and run, about 19 to 46 credits, and Just open. The message box is set to Agent picks rather than I pick." />
+  <img className="hidden dark:block" src="/samples/agent-workflow-ready-dark.webp" alt="A chat in which someone asks for a workflow that turns a product photo and a one-line brief into a script, a clip and a voiceover. The agent answers that it built Product video with voiceover and lists three steps: script, clip and voice. Above the message box a bar reads Workflow ready, with the buttons Open and run, about 19 to 46 credits, and Just open. The message box is set to Agent picks rather than I pick." />
+</Frame>
+
+When the workflow is saved, a bar headed **Workflow ready** appears above the
+message box with two buttons:
+
+| Button | What it does |
+| --- | --- |
+| **Open and run** | Opens the canvas with the run panel already open. You check the inputs and press **Run**. |
+| **Just open** | Opens the canvas, nothing else. |
+
+The first button carries the estimate, for example `Open and run · ~19–46 credits`.
+When some steps cannot be priced in advance it says so — `from 12 credits · 1 step
+not estimated` — and that figure is a floor, not a total. As with
+[every estimate](/workflows/running#estimating-a-run), it is a quote and not a cap.
+
+The new workflow is stored as version 1 and appears in your workflow list, whether
+or not you press either button.
+
+<Note>
+The bar belongs to the latest message. Send another one and it goes away; the
+workflow does not. Open it from the workflow list.
+</Note>
+
+## Keep going on the canvas
+
+<Frame caption="The agent beside the canvas, after it added a cover image">
+  <img className="block dark:hidden" src="/samples/agent-canvas-panel-light.webp" alt="A workflow canvas with a chat panel on its right. On the canvas, a photo input feeds a video step and an image step, a brief input feeds a text step and then a voice step, and all of them end at an Output card. In the panel, the request Make a cover image from the same photo too is answered with Added cover, and a bar reads Workflow updated with an estimate of about 23 to 50 credits." />
+  <img className="hidden dark:block" src="/samples/agent-canvas-panel-dark.webp" alt="A workflow canvas with a chat panel on its right. On the canvas, a photo input feeds a video step and an image step, a brief input feeds a text step and then a voice step, and all of them end at an Output card. In the panel, the request Make a cover image from the same photo too is answered with Added cover, and a bar reads Workflow updated with an estimate of about 23 to 50 credits." />
+</Frame>
+
+Press **Agent** at the top of the [editor](/workflows/editor) and the same
+conversation opens in a panel beside the canvas. It already knows which workflow
+you are looking at, so you can talk about it directly:
+
+- "Add an upscale at the end."
+- "Use a cheaper video model."
+- "Why does the voiceover wait for the script?"
+- "Remove the cover step."
+
+When the agent finishes, the canvas redraws with the change.
+
+**Its edits go to your draft.** The published version keeps running exactly as it
+did, including for schedules and for anyone else in the workspace, until you press
+**Save**. A dot beside the workflow name means the canvas differs from what is
+published.
+
+**It does not overwrite your work.** If the canvas holds changes of yours that have
+not been saved yet, it is left as it is, and a message tells you the agent changed
+the workflow too.
+
+A workflow remembers its chats. Come back next week, open **Agent**, and the
+conversation that built it is there, with the reasons behind each choice. The
+name at the top of the panel switches between chats if there are several, and
+**Open in chat** shows the current one full-size. The panel lists only your own
+chats, even when the workflow is shared with other people.
+
+<Note>
+You can also keep editing from an ordinary chat, without opening the canvas. The
+agent then works on the last workflow that chat touched. When a workflow is open on
+screen, the one on screen always wins.
+</Note>
+
+## What it can put in a workflow
+
+Anything the editor can: every [step type](/workflows/step-types), including
+[containers](/workflows/containers), media and 3D models, HTTP requests, web search
+and your own Node or Python code.
+
+## What is checked before it is saved
+
+The agent's workflow goes through the same validation as one you write by hand,
+plus a few checks of its own:
+
+- every model and every tool it names has to exist;
+- a step can only read from a step that is really there;
+- every input a step refers to has to be declared;
+- on an edit, a step cannot disappear unless the agent said it was removing it.
+
+If something does not add up, the agent gets the reasons and tries again, up to
+two more times. If it still fails, **nothing is saved** and the reply lists what
+was wrong, so you can rephrase or fix it yourself.
+
+These checks prove that a workflow is well formed, not that it does what you had in
+mind. Read the steps before the first run, the way you would read a colleague's.
+
+## What it does not do
+
+- **Start, stop or repair runs.** You press **Run**. If a step fails, open the
+  panel, describe what went wrong, and ask for a change.
+- **Schedule.** Set that up yourself once the workflow does what you want — see
+  [Scheduling a workflow](/workflows/schedules).
+- **Fill in your files.** A photo you attached in chat is not carried into the run.
+  Add it to its input on the canvas before you press **Run**.
+- **Change a workflow you can only view.** Editing through the agent needs the same
+  access as editing by hand.
+
+## What it costs
+
+Building and editing are charged like any other agent message: you pay for the
+model that wrote the answer, and a longer conversation costs more than a short one.
+The workflow's own steps cost nothing until you run it.
+
+<CardGroup cols={2}>
+  <Card title="The workflow editor" icon="diagram-project" href="/workflows/editor">
+    Read, wire and change the same workflow by hand.
+  </Card>
+  <Card title="Running a workflow" icon="play" href="/workflows/running">
+    Estimates, results, and rerunning a single step.
+  </Card>
+</CardGroup>

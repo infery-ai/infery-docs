@@ -1,0 +1,44 @@
+---
+title: "Speech-to-text models"
+description: "Every speech-to-text model on Infery, grouped by what it takes as input."
+---
+
+{/* GENERATED from the public catalogue — do not edit.
+    Regenerate with `node scripts/generate-catalog-docs.js`. */}
+
+Transcription, through `POST /v1/audio/transcriptions`.
+
+**22 models.** Grouped by input, because that is the choice you make first — a model that
+turns an image into a video is not interchangeable with one that starts from a prompt.
+
+Prices are not listed here: they change, and a stale price is worse than none. See the
+[live catalogue](https://infery.ai/models) for current rates, and each model's own page there for its full
+parameter schema.
+
+## Audio → text (22)
+
+| Model | Owner | Also accepts | Notes |
+| --- | --- | --- | --- |
+| `qwen3-asr-flash` | alibaba | — |  |
+| `cohere-transcribe` | cohere-transcribe | — | Cohere Transcribe turns your business audio into accurate text, ready for search, analytics, and automation |
+| `elevenlabs-speech-to-text` | elevenlabs | — | Generate text from speech using ElevenLabs advanced speech-to-text model. |
+| `elevenlabs-speech-to-text-scribe-v2` | elevenlabs | — | Use Scribe-V2 from ElevenLabs to do blazingly fast speech to text inferences! |
+| `gemini-2.5-flash-stt` | google | — | 1049k ctx, 66k out |
+| `gemini-3.5-transcribe` | google | — | Google's earlier speech-to-text model for recorded audio. |
+| `gemini-transcribe-1` | google | — | Transcribes recorded audio in many languages. |
+| `speech-to-text` | infery | — | Leverage the rapid processing capabilities of AI models to enable accurate and efficient real-time speech-to-text transcription. |
+| `speech-to-text-stream` | infery | — | Leverage the rapid processing capabilities of AI models to enable accurate and efficient real-time speech-to-text transcription. |
+| `speech-to-text-turbo` | infery | — | Leverage the rapid processing capabilities of AI models to enable accurate and efficient real-time speech-to-text transcription. |
+| `speech-to-text-turbo-stream` | infery | — | Leverage the rapid processing capabilities of AI models to enable accurate and efficient real-time speech-to-text transcription. |
+| `kotoba-stt-v1` | kotoba-technologies | — | Accurate transcription of an audio clip in one request, with word timestamps, tuned for Japanese and East Asian languages. |
+| `api-song-describe` | mureka | — | Analyzes a song from an audio URL and returns a written description, identified instruments, genres, and descriptive tags. |
+| `api-song-recognize` | mureka | — | Analyzes an uploaded song and returns its duration and recognized lyrics with timing information when available. |
+| `api-song-transcribe` | mureka | — | Transcribes generated or uploaded music into a downloadable archive that can include MusicXML, PDF sheet music, and timestamped lyrics. |
+| `nemotron-3-nano-omni-audio` | nvidia | — | Audio reasoning variant of NVIDIA's Nemotron 3 Nano Omni. |
+| `gpt-4o-mini-transcribe` | openai | — | Speech-to-text model powered by GPT-4o Mini |
+| `gpt-4o-transcribe` | openai | — | Speech-to-text model powered by GPT-4o |
+| `gpt-4o-transcribe-diarize` | openai | — |  |
+| `gpt-transcribe` | openai | — | OpenAI's speech-to-text model for recorded audio, including multilingual speech and domain terms. |
+| `whisper-1` | openai | — |  |
+| `grok-voice-transcribe-2.0` | xai | — | Transcribes recorded audio at a low price per hour. |
+

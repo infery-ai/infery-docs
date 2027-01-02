@@ -1,0 +1,59 @@
+---
+title: "Chats and projects"
+description: "How conversations are organised in the Studio."
+---
+
+## Chats
+
+<Frame caption="A chat: the thread in the middle, your chats and projects on the left, and the model, mode and running cost along the composer">
+  <img className="block dark:hidden" src="/samples/chat-conversation-light.webp" alt="The Studio's full window. The sidebar has a switch between Chats and Workflows, a New chat button, a search box, the tabs Mine, Shared and Bookmarks, a list of projects opened to their chats, and a list of all chats below it, ending in the account row and the credit balance. Two pinned topics sit above the thread. The thread shows two generated photos of a ceramic cup on a sunlit concrete ledge, the first with a line naming the model, its credits and its time. The message box at the bottom carries a switch between Agent picks and I pick, a model selector, icons for attaching a file, searching the web and comparing models, and the most the message can cost." />
+  <img className="hidden dark:block" src="/samples/chat-conversation-dark.webp" alt="The Studio's full window. The sidebar has a switch between Chats and Workflows, a New chat button, a search box, the tabs Mine, Shared and Bookmarks, a list of projects opened to their chats, and a list of all chats below it, ending in the account row and the credit balance. Two pinned topics sit above the thread. The thread shows two generated photos of a ceramic cup on a sunlit concrete ledge, the first with a line naming the model, its credits and its time. The message box at the bottom carries a switch between Agent picks and I pick, a model selector, icons for attaching a file, searching the web and comparing models, and the most the message can cost." />
+</Frame>
+
+A **chat** is a threaded conversation with a model. Every message you send creates or extends one. Each chat has:
+
+- An auto-generated title (from the first user message)
+- A model (can change mid-conversation)
+- Optional system prompt
+- A sharing scope (private · workspace · users)
+- A creator (you, unless forked from someone else's chat)
+
+Chats live in the sidebar under the **Mine** tab by default. Switch to **Shared** to see chats others have shared with you, or **Bookmarks** for pinned messages.
+
+### Actions on a chat
+
+- **Fork** — copy a chat at a specific message. Useful for branching off "what-if" directions without losing the original.
+- **Move to project** — pick a project from the chat's **⋯ menu** (**Move to…**) to file it there, or **Remove from project** to send it back to All chats.
+- **Rename / delete** — on the chat menu (owner only)
+- **Make temporary** — won't appear in history (useful for throwaway experiments)
+
+## Projects
+
+A **project** is a folder for related chats. Projects carry default settings:
+
+- **Default system prompt** — applied to every new chat (chat can override)
+- **Sharing scope** — chats inherit unless they set their own
+
+Create a project via the **New project** button below your project list in the sidebar. Give it a name like "Marketing Copy", "Research Q4", "Production bug triage".
+
+### Cascading sharing
+
+Sharing is set per-project, and chats inherit:
+
+- Project scope = `workspace` → every chat inside is visible to the workspace (unless the chat overrides to `private`)
+- Project scope = `users [A, B]` → only members A, B see the project and its chats
+- Chat overrides parent scope if set
+
+See [Sharing](/playground/sharing) for the full matrix.
+
+## Search
+
+Type in the **Search chats** box at the top of the sidebar. Search matches both the words you type and what your chats are *about*, so "rate limiting" also finds a chat that only ever said "throttling". Results respect sharing — you only see chats you have access to.
+
+## Memory scope
+
+Each project carries a **memory scope** deciding whether it draws on the rest of your chats, and whether they can draw on it. Set it from the project menu. See [Memory and context](/playground/memory-and-context) for what each option means in both directions.
+
+## Temporary chats
+
+Click the crossed-out eye under the message box to keep a chat out of history. Messages still count toward credits, but the chat disappears from the sidebar the moment you leave it. Good for experiments you don't want cluttering the list.

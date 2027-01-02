@@ -1,0 +1,59 @@
+---
+title: "3D models"
+description: "Every object 3d model on Infery, grouped by what it takes as input."
+---
+
+{/* GENERATED from the public catalogue — do not edit.
+    Regenerate with `node scripts/generate-catalog-docs.js`. */}
+
+Mesh generation and transformation, through `POST /v1/3d/generations`.
+
+**27 models.** Grouped by input, because that is the choice you make first — a model that
+turns an image into a video is not interchangeable with one that starts from a prompt.
+
+Prices are not listed here: they change, and a stale price is worse than none. See the
+[live catalogue](https://infery.ai/models) for current rates, and each model's own page there for its full
+parameter schema.
+
+## Text → 3D mesh (15)
+
+| Model | Owner | Also accepts | Notes |
+| --- | --- | --- | --- |
+| `hyper3d-rodin-v2` | hyper3d | Image | Rodin by Hyper3D generates realistic and production ready 3D models from text or images. |
+| `hyper3d-rodin-v2.5` | hyper3d | Image | Rodin V2.5 by Hyper3D generates realistic and production ready 3D models from text or images. |
+| `hyper3d-rodin-v2.5-fast` | hyper3d | Image | Rodin V2.5 by Hyper3D generates realistic and production ready 3D models from text or images. Do fast prototyping using the fast model. |
+| `hyper3d-rodin-v2.5-text-to-3d-fast` | hyper3d | — | Rodin V2.5 by Hyper3D generates realistic and production ready 3D models from text or images. Do fast prototyping using the fast model. |
+| `meshy-v6-text-to-3d` | meshy | Image | Meshy-6 is the latest model from Meshy. It generates realistic and production ready 3D models. |
+| `t2` | meshy | Image | Meshy T2 is Meshy's faster Smart Topology model. |
+| `t2.5` | meshy | Image | Meshy T2.5 is Meshy's latest Smart Topology model. |
+| `t3-preview` | meshy | Image | Meshy T3 Preview turns a single image into a 3D mesh with mostly four-sided faces by default. |
+| `v7.1` | meshy | Image | Meshy 7.1 generates 3D models from a single image, with standard, low-poly, and Smart Topology modes, optional textures and PBR maps, and… |
+| `moge-2` | microsoft | Image | Estimates metric 3D geometry from a single image, returning a point map, depth, a validity mask and the camera field of view, with surface… |
+| `moge-3` | microsoft | Image | Estimates metric 3D geometry from a single image, returning a point map, depth, surface normals, a validity mask and the camera field of… |
+| `mundus-dev` | speridlabs | Image | Generate a 3D Gaussian splat world from a prompt, up to four photos, or both. Pair a panorama with a prompt to fill in hidden areas. |
+| `mundus-dev-fast` | speridlabs | Image | Build a 3D world from text, up to four photos, or a 360° panorama. Fast reconstructs only what the starting camera sees. |
+| `hunyuan-motion` | tencent | — | Generate 3D human motions via text-to-generation interface of Hunyuan Motion! |
+| `hunyuan-motion-fast` | tencent | — | Generate 3D human motions via text-to-generation interface of Hunyuan Motion! |
+
+## 3D mesh → 3D mesh (7)
+
+| Model | Owner | Also accepts | Notes |
+| --- | --- | --- | --- |
+| `meshy-rigging` | meshy | — | Rig humanoid 3D models from GLB URLs with Meshy, returning rigged GLB/FBX files plus basic animations. |
+| `meshy-rigging-multi-animation` | meshy | — | Meshy auto-rigs a humanoid 3D model fitting a skeleton and binding the mesh, then applies several motion presets from its animation library |
+| `rigging` | meshy | — | Rig humanoid 3D models from GLB URLs with Meshy, returning rigged GLB/FBX files plus basic animations. |
+| `rigging-multi-animation` | meshy | — | Meshy auto-rigs a humanoid 3D model fitting a skeleton and binding the mesh, then applies several motion presets from its animation library |
+| `v6-lite-retexture` | meshy | — | Meshy 6 Lite retexture applies new textures to an existing 3D model from a text prompt or a reference image, with optional PBR maps. |
+| `v6-retexture` | meshy | — | Meshy 6 retexture applies new textures to an existing 3D model from a text prompt or a reference image, with optional PBR maps. |
+| `v7-retexture` | meshy | — | Meshy 7 retexture applies new textures to an existing 3D model from a text prompt or a reference image, with optional PBR maps. |
+
+## Image → 3D mesh (5)
+
+| Model | Owner | Also accepts | Notes |
+| --- | --- | --- | --- |
+| `seed3d-v3` | bytedance | — | ByteDance Seed3D 3.0 turns one front view, or up to six views, into a textured 3D model with PBR maps, up to 2.5M faces and 8K textures. |
+| `seed3d-v3-texture` | bytedance | 3D mesh | ByteDance Seed3D 3.0 textures an existing 3D mesh from a reference image, with PBR maps up to 8K. |
+| `v7.1-multi-image-to-3d` | meshy | — | Meshy 7.1 generates textured 3D models from one to four views of the same object, with polygon count, topology, symmetry, and optional PBR… |
+| `trellis` | microsoft | — | Generate 3D models from your images using Trellis. A native 3D generative model enabling versatile and high-quality 3D asset creation. |
+| `idol` | speridlabs | — | Idol by Sperid Labs turns a single image of an object into a 3D Gaussian splat, with a GLB point-cloud preview. |
+

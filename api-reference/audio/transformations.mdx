@@ -1,0 +1,25 @@
+---
+title: "Transform audio"
+description: "POST /v1/audio/transformations"
+openapi: "openapi.json POST /v1/audio/transformations"
+---
+
+Voice changing, stem separation, extracting the audio from a video — the transformations that take audio in and give audio back, as opposed to [speech synthesis](/api-reference/audio/speech) or [transcription](/api-reference/audio/transcriptions).
+
+## Separating a recording into stems
+
+`demucs` and `seed-audio-1.5-stem-separation` return several files. Each is an entry of `data` with its name in `stem`:
+
+```json
+{
+  "data": [
+    { "url": "https://…/0.mp3", "stem": "vocals", "content_type": "audio/mpeg", "duration_seconds": 184 },
+    { "url": "https://…/1.mp3", "stem": "drums", "content_type": "audio/mpeg", "duration_seconds": 184 }
+  ]
+}
+```
+
+- `demucs` names the instruments: `vocals`, `drums`, `bass`, `other`, `guitar`, `piano`.
+- `seed-audio-1.5-stem-separation` names the kind, such as `speaker`, `sfx` or `bgm`, and says what is in the stem in `description`. Two stems can be of the same kind.
+
+`seed-audio-1.5-stem-separation` charges its price per minute for **each stem returned**: a one-minute recording that comes back as three stems costs three minutes. Credits are reserved for six stems, and what is not used is released when the call finishes. `demucs` costs the same however many stems there are.
